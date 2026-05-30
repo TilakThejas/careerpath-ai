@@ -133,7 +133,7 @@ Return JSON only.
           config: aiConfig,
         });
 
-        responseText = typeof response.text === 'function' ? response.text() : (response.text || "");
+        const responseText = response.text || "";
         
         // Clean JSON formatting
         const cleanedJson = responseText.replace(/```json/g, "").replace(/```/g, "").trim();
